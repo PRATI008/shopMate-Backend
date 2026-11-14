@@ -50,17 +50,20 @@ exports.deleteProducts = async (req, res) => {
     try {
         const products = await Products.findById(req.params.id)
         if (!products) {
-            return res.json()({
+            return res.json({
                 message: "Products not Found",
                 success: false
             })
         }
 
-        await cloudinary.uploader.destroy(products.public_id)
+        if (products.public_id) {
+            await cloudinary.uploader.destroy(products.public_id)
+        }
         await Products.findByIdAndDelete(req.params.id)
+        return res.json({ success: true, message: "Product deleted successfully" })
     } catch (error) {
         console.log(error)
-        res.json({ success: false, message: "Server error", error })
+        res.json({ success: false, message: "Server error", error: error.message })
     }
 }
 

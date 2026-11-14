@@ -20,7 +20,7 @@ exports.createContact = async(req,res)=>{
 
 exports.getContact = async(req,res)=>{
     try {
-        const contacts = Contacts.find()
+        const contacts = await Contacts.find().sort({ createdAt: -1 })
         res.json({success:true,message:"Contact Found",contacts})
     } catch (error) {
        console.log(error);

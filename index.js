@@ -27,6 +27,10 @@ const productsRouter = require('./routes/ProductsRoute')
 app.use('/api/products',productsRouter)
 const contactRouter = require('./routes/contactRoute')
 app.use('/api/message',contactRouter)
+const orderRouter = require('./routes/orderRoute')
+app.use('/api/order', orderRouter)
+const reviewRouter = require('./routes/reviewRoute')
+app.use('/api/reviews', reviewRouter)
 
 
 app.listen(5000,()=>{

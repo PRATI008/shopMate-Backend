@@ -36,7 +36,13 @@ exports.loginUser = async(req,res)=>{
         )
 
         const role = user.userType
-        return res.json({success:true,message:"User login Successfully",token,role})
+        const userData = {
+            id: user._id,
+            fullname: user.fullname,
+            email: user.email,
+            phone: user.phone
+        }
+        return res.json({success:true,message:"User login Successfully",token,role,user:userData})
     }catch (error) {
     console.log(error);
     return res.json({
