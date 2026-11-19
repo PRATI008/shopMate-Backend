@@ -6,34 +6,48 @@ exports.createProducts = async (req, res) => {
     try {
         console.log("BODY:", req.body);
         console.log("FILE:", req.file);
-        const { productTitle, productDescription, productPrice } = req.body
-        console.log(req.file.path);
+        const { productTitle, productDescription, productPrice, productBadge } = req.body;
 
-        const result = await cloudinary.uploader.upload(req.file.path, {
-            folder: "products"
-        })
+        if (!productTitle || !productPrice) {
+            return res.status(400).json({ success: false, message: "Product title and price are required" });
+        }
+
+        let imageUrl = "https://placehold.co/600x400/png?text=ShopMate+Product";
+        let public_id = "";
+
+        if (req.file && req.file.path) {
+            try {
+                const result = await cloudinary.uploader.upload(req.file.path, {
+                    folder: "products"
+                });
+                imageUrl = result.secure_url;
+                public_id = result.public_id;
+            } catch (cloudErr) {
+                console.error("Cloudinary Upload Error:", cloudErr);
+                // Fallback to placeholder or continue
+                imageUrl = "https://placehold.co/600x400/png?text=" + encodeURIComponent(productTitle);
+            }
+        }
 
         const products = await Products.create({
             productTitle,
-            productDescription,
-            productPrice,
-            Image: result.secure_url,
-            public_id: result.public_id
-        })
-        res.json({ success: true, message: "Product Added Scuccessfully", products })
+            productDescription: productDescription || '',
+            productPrice: Number(productPrice),
+            Image: imageUrl,
+            public_id
+        });
 
-    }
+        res.json({ success: true, message: "Product Added Successfully", products });
 
-    catch (error) {
-        console.error(error);
+    } catch (error) {
+        console.error("Create Product Error:", error);
 
         res.status(500).json({
             success: false,
-            message: error.message,
+            message: error.message || "Failed to create product",
             stack: error.stack
         });
     }
-
 }
 
 exports.getAllProducts = async (req, res) => {

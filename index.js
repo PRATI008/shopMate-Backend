@@ -29,8 +29,13 @@ const contactRouter = require('./routes/contactRoute')
 app.use('/api/message',contactRouter)
 const orderRouter = require('./routes/orderRoute')
 app.use('/api/order', orderRouter)
+app.use('/api/orders', orderRouter)
 const reviewRouter = require('./routes/reviewRoute')
 app.use('/api/reviews', reviewRouter)
+const couponRouter = require('./routes/couponRoute')
+app.use('/api/coupons', couponRouter)
+const adminRouter = require('./routes/adminRoute')
+app.use('/api/admin', adminRouter)
 
 
 app.listen(5000,()=>{

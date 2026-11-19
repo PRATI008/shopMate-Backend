@@ -13,8 +13,12 @@ const {
 
 // Standard Order Endpoints
 router.post('/create-order', createOrder);
-router.get('/track/:orderId', trackOrder);
+router.get('/get-orders', getAllOrders);
 router.get('/all-orders', getAllOrders);
+router.get('/track/:orderId', trackOrder);
+router.put('/update-order/:orderId', updateOrderStatus);
+router.put('/update-status/:orderId', updateOrderStatus);
+
 router.get('/user-orders/:email', async (req, res) => {
   try {
     const Order = require('../models/order');
@@ -24,11 +28,9 @@ router.get('/user-orders/:email', async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 });
-router.put('/update-status/:orderId', updateOrderStatus);
 
 // Payment Gateway Flow Endpoints
 router.post('/payment/initiate', initiatePayment);
 router.post('/payment/verify-and-order', verifyAndCreateOrder);
 
 module.exports = router;
-

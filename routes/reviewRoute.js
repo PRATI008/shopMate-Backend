@@ -47,5 +47,25 @@ router.post('/add', async (req, res) => {
   }
 });
 
+// Get all reviews for admin
+router.get('/get-reviews', async (req, res) => {
+  try {
+    const reviews = await Review.find().populate('productId', 'productTitle').sort({ createdAt: -1 });
+    res.json({ success: true, reviews });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// Delete a review
+router.delete('/delete-review/:id', async (req, res) => {
+  try {
+    await Review.findByIdAndDelete(req.params.id);
+    res.json({ success: true, message: 'Review deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
 module.exports = router;
 

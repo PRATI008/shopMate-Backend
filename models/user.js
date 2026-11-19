@@ -1,22 +1,40 @@
-const mongoose = require('mongoose')
+const mongoose = require('mongoose');
 
-const userSchema = new mongoose.Schema({
-    fname:String,
-    lname:String,
-    phone:String,
-    email:{
-        type:String,
-        require:true,
-        unique:true
+const addressSchema = new mongoose.Schema({
+  fullName: { type: String, required: true },
+  phone: { type: String, required: true },
+  street: { type: String, required: true },
+  landmark: { type: String },
+  city: { type: String, required: true },
+  state: { type: String, required: true },
+  pincode: { type: String, required: true },
+  addressType: { type: String, enum: ['Home', 'Work', 'Other'], default: 'Home' },
+  isDefault: { type: Boolean, default: false }
+});
+
+const userSchema = new mongoose.Schema(
+  {
+    fullname: { type: String, required: true },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true
     },
-    gender:String,
-    dob:String,
-    password:String,
-    userType:{
-        type:String,
-        enum:['admin','customer'],
-        default:'customer'
-    }
-})
+    phone: { type: String },
+    password: { type: String, required: true },
+    role: {
+      type: String,
+      enum: ['customer', 'seller', 'admin'],
+      default: 'customer'
+    },
+    profileImage: { type: String, default: '' },
+    isVerified: { type: Boolean, default: true },
+    isBlocked: { type: Boolean, default: false },
+    savedAddresses: [addressSchema]
+  },
+  { timestamps: true }
+);
 
-module.exports = mongoose.model("users", userSchema)
+module.exports = mongoose.model('User', userSchema);
